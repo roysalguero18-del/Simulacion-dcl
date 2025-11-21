@@ -1,0 +1,22 @@
+import sympy as sp
+
+# Datos
+m1 = 0.118
+m2 = 0.145
+m3 = 0.218
+g = 9.81
+
+# Variables desconocidas
+a, T1, T2 = sp.symbols('a T1 T2')
+
+# Ecuaciones del DCL
+eq1 = sp.Eq(T1 - m1*g, m1*a)
+eq2 = sp.Eq(T2 - T1 - m2*g, m2*a)
+eq3 = sp.Eq(m3*g - T2, m3*a)
+
+# Resolver sistema
+sol = sp.solve((eq1, eq2, eq3), (a, T1, T2))
+
+print("Aceleración (a): ", float(sol[a]), "m/s^2")
+print("Tensión T1: ", float(sol[T1]), "N")
+print("Tensión T2: ", float(sol[T2]), "N")
